@@ -139,7 +139,7 @@
   gap: 16px;
   border-radius: 8px;
   color: var(--foreground-strong);
-  background: var(--background-area-card);
+  background: var(--card-noise), var(--background-area-card);
   box-shadow: var(--shadow-highlight);
   text-decoration: none;
 }

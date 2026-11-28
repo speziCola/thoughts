@@ -453,7 +453,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   border-radius: 8px;
-  background: var(--background-header);
+  background: var(--card-noise), var(--background-header);
   box-shadow: var(--shadow-highlight);
 }
 
