@@ -11,12 +11,14 @@
 interface Props {
   /** "on-dark" = white icon on the glass bar; "panel" = bordered button in the menu panel. */
   variant?: "on-dark" | "panel" | "board";
+  /** "sm" = 32×32 (site header); default 36×36. */
+  size?: "sm";
 }
 
-const { variant = "on-dark" } = Astro.props;
+const { variant = "on-dark", size } = Astro.props;
 ---
 
-<button class:list={["theme-toggle", `theme-toggle--${variant}`]} type="button" aria-label="Switch to dark mode" data-theme-toggle>
+<button class:list={["theme-toggle", `theme-toggle--${variant}`, size && `theme-toggle--${size}`]} type="button" aria-label="Switch to dark mode" data-theme-toggle>
   <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
   </svg>
@@ -114,6 +116,11 @@ const { variant = "on-dark" } = Astro.props;
     background: transparent;
     cursor: pointer;
     transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .theme-toggle--sm {
+    width: 32px;
+    height: 32px;
   }
 
   /* Glass bar on the hero art. */

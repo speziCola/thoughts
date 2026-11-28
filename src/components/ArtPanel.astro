@@ -1,8 +1,8 @@
 ---
 /**
  * Hero panel: the sticky left column of the "split" layout (all main pages).
- * Holds the animated whiteboard (was: hero art image) and the glass bar with social
- * links and the theme switch. Hidden on mobile, where the page runs single-column.
+ * Holds the animated whiteboard (was: hero art image) and the glass bar at the bottom
+ * left with the theme switch. Hidden on mobile, where the page runs single-column.
  */
 import ThemeToggle from "./ThemeToggle.astro";
 import Whiteboard from "./Whiteboard.astro";
@@ -11,15 +11,7 @@ import Whiteboard from "./Whiteboard.astro";
 <div class="art-panel">
   <Whiteboard />
   <div class="art-panel__bar">
-  <ul class="art-panel__links" aria-label="Social profiles">
-    <li>
-      <a href="https://linkedin.chriskuhrt.de/">LinkedIn</a>
-    </li>
-    <li>
-      <a href="https://github.chriskuhrt.de/">GitHub</a>
-    </li>
-  </ul>
-  <ThemeToggle variant="board" />
+    <ThemeToggle variant="board" />
   </div>
 </div>
 
@@ -37,17 +29,16 @@ import Whiteboard from "./Whiteboard.astro";
   background: var(--whiteboard-background);
 }
 
-/* Glass bar with social links and the theme switch (Figma "Social links").
+/* Glass bar with the theme switch, bottom left.
    On the whiteboard it uses the header glass and normal text colours, so it reads on
    the light board as well as on the dark one. Provisional – design pending. */
 .art-panel__bar {
   position: absolute;
-  inset: auto 16px 16px;
-  padding: 10px 10px 10px 16px;
+  left: 16px;
+  bottom: 16px;
+  padding: 8px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   border-radius: 8px;
   z-index: 1000;
   background: var(--background-header);
@@ -58,26 +49,5 @@ import Whiteboard from "./Whiteboard.astro";
   /* Prefixed first: the build's CSS minifier keeps only the last of the pair. */
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-}
-
-.art-panel__links {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap; /* links drop to the next line when the panel gets narrow; the box grows upward */
-  gap: 8px 32px;
-  list-style: none;
-}
-
-
-.art-panel__links a {
-  color: var(--foreground-strong);
-  font-family: var(--page-font-body);
-  font-size: var(--page-small-size);
-  line-height: 24px;
-}
-
-.art-panel__links a:hover {
-  color: var(--foreground-link-hover);
 }
 </style>
