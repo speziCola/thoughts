@@ -486,3 +486,13 @@
 :root[data-theme="dark"] .company-logos a {
   opacity: 1;
 }
+
+/* Dark mode hover: the grey logo softly lightens. Provisional – design pending. */
+:root[data-theme="dark"] .company-logos a {
+  transition: filter 0.3s ease;
+}
+
+:root[data-theme="dark"] .company-logos a:hover,
+:root[data-theme="dark"] .company-logos a:focus-visible {
+  filter: brightness(1.6);
+}
